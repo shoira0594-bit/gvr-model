@@ -1,0 +1,58 @@
+== 5.1 Exactness of the closed forms (10^6 runs per setting, K = 5) ==
+largest absolute deviation (P_acc, E[N], rho): 0.0017
+Table 1 (p1, alpha, gamma, P_acc, E[N], rho, P_corr):
+  0.288 0.05 1.0 | 0.858 2.65 0.110 0.764
+  0.288 0.05 0.7 | 0.996 2.13 0.060 0.936
+  0.288 0.20 1.0 | 0.940 2.18 0.331 0.629
+  0.288 0.20 0.7 | 0.998 1.87 0.219 0.780
+  0.500 0.05 1.0 | 0.976 1.86 0.048 0.929
+  0.500 0.05 0.7 | 0.999 1.68 0.036 0.964
+  0.500 0.20 1.0 | 0.990 1.65 0.167 0.825
+  0.500 0.20 0.7 | 1.000 1.54 0.134 0.865
+  0.800 0.05 1.0 | 1.000 1.23 0.012 0.987
+  0.800 0.05 0.7 | 1.000 1.22 0.011 0.989
+  0.800 0.20 1.0 | 1.000 1.19 0.048 0.952
+  0.800 0.20 0.7 | 1.000 1.18 0.045 0.955
+== 5.1 Randomised checks (20,000 parameter sets each) ==
+Prop. 1: largest deviation from (7) = 7.8e-16
+Prop. 2: violations = 0
+Prop. 3: violations = 0
+two-class mixtures: strict interior optimum in 3.8% of cases
+== Two-type population of Stroebl et al. (prior 0.58/0.42, p 0.87/0.13, alpha 0.25) ==
+V_FP = -0.7: pooled optimum K = 3 (utility 0.525); easy class best K = 13 (utility flat at large K), hard class best K = 0; per-class utility 0.544 (+4%)
+V_FP = -1.0: pooled optimum K = 2 (utility 0.472); easy class best K = 13 (utility flat at large K), hard class best K = 0; per-class utility 0.538 (+14%)
+V_FP = -2.0: pooled optimum K = 1 (utility 0.339); easy class best K = 13 (utility flat at large K), hard class best K = 0; per-class utility 0.517 (+53%)
+== 5.2 Calibration (greedy pass@1 on HumanEval b and HumanEval+ q) ==
+  GPT-4                p1 = 0.762  alpha = 0.513  rho = 0.138
+  ChatGPT              p1 = 0.634  alpha = 0.268  rho = 0.134
+  WizardCoder-CL 34B   p1 = 0.646  alpha = 0.243  rho = 0.117
+  CodeLlama 34B        p1 = 0.427  alpha = 0.159  rho = 0.176
+  StarCoder 15B        p1 = 0.293  alpha = 0.068  rho = 0.141
+  CodeGen 16B          p1 = 0.268  alpha = 0.083  rho = 0.185
+== 5.4 Cost of iteration-control policies (c_G + c_V = 1, c_H = 5, c_E = 30) ==
+  threshold c_D* for GPT-4               : 173
+  threshold c_D* for ChatGPT             : 177
+  threshold c_D* for WizardCoder-CL 34B  : 201
+  threshold c_D* for CodeLlama 34B       : 131
+  threshold c_D* for StarCoder 15B       : 157
+  threshold c_D* for CodeGen 16B         : 118
+  p1 = 0.288: c_D* = 69 (alpha 0.20), 199 (alpha 0.05)
+== 5.3 Real programming tasks (fault-injection generator, K = 5) ==
+pooled weak   eta=0.0: observed rho 0.154, one-class prediction 0.159, mixture prediction 0.158
+pooled weak   eta=0.7: observed rho 0.139, one-class prediction 0.133, mixture prediction 0.132
+pooled medium eta=0.0: observed rho 0.043, one-class prediction 0.042, mixture prediction 0.042
+pooled medium eta=0.7: observed rho 0.037, one-class prediction 0.031, mixture prediction 0.031
+mean absolute error over 28 configurations: rho 0.007 (max 0.042), P_acc 0.011, E[N] 0.062
+fitted gamma without feedback: 0.98-1.00
+largest |rho_obs - (7)| without feedback: 0.020
+alpha_mut > pilot alpha in 12 of 12 configurations with surviving mutants
+Table 2 (weak suite): task, sites, alpha_mut, alpha_hat, gamma_hat(eta=0.7), rho obs/pred eta=0, eta=0.7
+  is prime | 21 | 0.368 | 0.223 | 0.960 | 0.332 / 0.342 | 0.299 / 0.306
+  gcd | 4 | 0.000 | 0.000 | 0.860 | 0.000 / 0.000 | 0.000 / 0.000
+  binary search | 16 | 0.231 | 0.124 | 0.960 | 0.192 / 0.173 | 0.180 / 0.167
+  max subarray | 6 | 0.167 | 0.073 | 0.980 | 0.117 / 0.136 | 0.124 / 0.113
+  leap year | 14 | 0.286 | 0.213 | 0.960 | 0.319 / 0.335 | 0.274 / 0.247
+  rle | 11 | 0.091 | 0.028 | 0.920 | 0.068 / 0.066 | 0.070 / 0.075
+  median | 11 | 0.000 | 0.006 | 0.920 | 0.013 / 0.015 | 0.010 / 0.010
+mutation sites per task: is prime 21, gcd 4, binary search 16, max subarray 6, leap year 14, rle 11, median 11
+total run time: 26 s
